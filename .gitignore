@@ -1,0 +1,14 @@
+node_modules
+.pnpm-store
+.DS_Store
+.env
+.env.local
+*.log
+dist
+.next
+coverage
+tmp
+.cache
+.idea
+.vscode
+prisma/migrations

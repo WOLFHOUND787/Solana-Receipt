@@ -1,0 +1,29 @@
+{
+  "name": "@solana-receipt/sdk-js",
+  "version": "0.0.1",
+  "private": false,
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "dependencies": {
+    "bignumber.js": "^9.1.2",
+    "@solana/pay": "^0.2.7",
+    "@solana/web3.js": "^1.95.1",
+    "@solana-receipt/core-solana": "workspace:*",
+    "@solana-receipt/receipt-schema": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format esm,cjs --dts",
+    "dev": "tsup src/index.tsx --format esm,cjs --dts --watch",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^1.5.3"
+  }
+}

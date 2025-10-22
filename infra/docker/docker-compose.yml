@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: solana_receipt
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/solana_receipt
+      SOLANA_CLUSTER: devnet
+      RPC_URL: https://api.devnet.solana.com
+      APP_BASE_URL: http://localhost:3001
+      PORT: 3000
+    ports:
+      - '3000:3000'
+    depends_on:
+      - postgres
+
+  verify-ui:
+    build:
+      context: ../..
+      dockerfile: apps/verify-ui/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://api:3000
+      PORT: 3001
+    ports:
+      - '3001:3001'
+    depends_on:
+      - api
+
+  demo-store:
+    build:
+      context: ../..
+      dockerfile: apps/demo-store/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://api:3000
+      NEXT_PUBLIC_MERCHANT_PUBKEY: BgZnzL4PvKgJo6vvArkH5vWckHQwZExkniS3pSkeCZMt
+      NEXT_PUBLIC_BUYER_PUBKEY: 6wxtk5R5xGX2YxYg5CHF7GTN7GaxzwoMPmxjSPdZRhqV
+      PORT: 3002
+    ports:
+      - '3002:3002'
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:

@@ -1,0 +1,23 @@
+{
+  "name": "@solana-receipt/core-solana",
+  "version": "0.0.1",
+  "private": false,
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@metaplex-foundation/js": "^1.18.0",
+    "@solana/web3.js": "^1.95.1",
+    "@solana-receipt/receipt-schema": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^1.5.3"
+  }
+}

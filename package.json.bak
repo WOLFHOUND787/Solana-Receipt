@@ -1,0 +1,31 @@
+{
+  "name": "solana-receipt",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@10.19.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "pnpm --parallel --filter @solana-receipt/api --filter @solana-receipt/verify-ui --filter @solana-receipt/demo-store run dev",
+    "lint": "pnpm -r --if-present run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "test": "pnpm -r --if-present run test -- --watch=false"
+  },
+  "pnpm": {
+    "overrides": {
+      "@metaplex-foundation/js": "0.20.1",
+      "bs58": "4.0.1",
+      "@solana/pay": "0.2.6"
+    }
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0"
+  },
+  "devDependencies": {
+    "@tsconfig/node18": "^18.2.2",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "prisma": "5.22.0"
+  }
+}

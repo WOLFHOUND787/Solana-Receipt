@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "lib": ["ES2021", "DOM"],
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@solana-receipt/receipt-schema": ["packages/receipt-schema/src"],
+      "@solana-receipt/core-solana": ["packages/core-solana/src"],
+      "@solana-receipt/sdk-js": ["packages/sdk-js/src"]
+    }
+  }
+}

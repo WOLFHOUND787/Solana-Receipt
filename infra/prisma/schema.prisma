@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReceiptStatus {
+  PENDING
+  VALID
+  INVALID
+}
+
+model Merchant {
+  id        String    @id @default(cuid())
+  pubkey    String    @unique
+  name      String    @default("Unknown Merchant")
+  createdAt DateTime  @default(now())
+  receipts  Receipt[]
+}
+
+model Receipt {
+  id             String        @id @default(cuid())
+  txSig          String        @unique
+  orderId        String
+  merchantPubkey String
+  merchant       Merchant      @relation(fields: [merchantPubkey], references: [pubkey])
+  buyerPubkey    String
+  amount         Decimal       @db.Decimal(18, 8)
+  currencyMint   String?
+  mint           String?       @unique
+  memo           String?
+  status         ReceiptStatus @default(PENDING)
+  hash           String
+  items          Json
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
